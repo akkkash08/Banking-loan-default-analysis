@@ -6,7 +6,7 @@ In this data, 422 of 2,500 customers defaulted, and their loans make up 17.2% of
 
 1. Which customers should the bank check more strictly before approving a loan?
 2. What rules could it use to approve loans?
-3. What can it do for high-risk customers who have not defaulted yet?
+3. Which borrowers are more likely to default, and what actions bank should take?
 
 ## Data and method
 
@@ -61,7 +61,7 @@ Unemployed applicants, and those with 3 or more existing loans, get at least a m
 
 This is a proposed policy. The DTI and loan-to-income limits are starting points that still need testing.
 
-## Question 3: How to help before they default
+## Question 3:Which borrowers are more likely to default, and what actions bank should take?
 
 | Warning sign | Action |
 |---|---|
