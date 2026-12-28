@@ -81,3 +81,39 @@ This is a proposed policy. The DTI and loan-to-income limits are starting points
 - Some groups are very small. Only one customer has five missed payments.
 - 85 missing values were filled with estimates.
 - It is not confirmed whether missed payments include payments on the current loan. If they do, use them only to monitor existing borrowers.
+
+## Reproducible workflow
+
+Create a virtual environment and install dependencies:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run the cleaning pipeline and holdout model evaluation:
+
+```bash
+make data
+```
+
+This reads `banking_loan_default_analysis_data.csv`, writes `loan_cleaned.csv`, and writes `model_report.json`. The model uses a stratified 75/25 train-test split and a logistic-regression baseline.
+
+Run the focused tests:
+
+```bash
+make test
+```
+
+The test suite validates the cleaned shape, missing values, duplicate IDs, invalid credit scores, and holdout metrics.
+
+## SQL setup
+
+Create the MySQL table before importing `loan_cleaned.csv`:
+
+```bash
+mysql -u <username> -p <database> < sql/create_loan_table.sql
+```
+
+Import `loan_cleaned.csv` using MySQL Workbench or the MySQL `LOAD DATA` command. The existing `analysis.sql` file contains exploratory questions for the resulting `loan` table.
